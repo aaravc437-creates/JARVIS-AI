@@ -1,0 +1,8 @@
+{
+"appId": "com.aarav.jarvis",
+"appName": "JARVIS AI",
+"webDir": "www",
+"server": {
+"androidScheme": "https"
+}
+}
