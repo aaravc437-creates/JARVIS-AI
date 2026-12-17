@@ -1,16 +1,15 @@
 {
-"name": "jarvis-ai",
-"version": "1.0.0",
-"private": true,
-"description": "JARVIS Neon Nebula AI Assistant",
-"scripts": {
-"build": "echo Building JARVIS"
-},
-"dependencies": {
-"@capacitor/core": "latest",
-"@capacitor/android": "latest"
-},
-"devDependencies": {
-"@capacitor/cli": "latest"
-}
+  "name": "jarvis-ai",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p www && cp index.html www/index.html"
+  },
+  "dependencies": {
+    "@capacitor/core": "latest",
+    "@capacitor/android": "latest"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "latest"
+  }
 }
