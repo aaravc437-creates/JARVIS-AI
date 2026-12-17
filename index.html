@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JARVIS | Neon Nebula</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #05020d;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* NEBULA BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(ellipse at 20% 20%, #4b087b55, transparent 45%),
+    radial-gradient(ellipse at 80% 70%, #004b9955, transparent 45%),
+    radial-gradient(ellipse at 50% 50%, #31005244, transparent 60%);
+    z-index: -2;
+    animation: nebula 8s infinite alternate;
+}
+
+@keyframes nebula {
+    from { filter: hue-rotate(0deg); }
+    to { filter: hue-rotate(45deg); }
+}
+
+/* HEADER */
+
+header {
+    text-align: center;
+    padding: 35px 10px;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 9px;
+    color: #d9a6ff;
+    text-shadow:
+    0 0 10px #a000ff,
+    0 0 30px #7800ff;
+}
+
+header p {
+    color: #7ceaff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* STATUS */
+
+.status {
+    text-align: center;
+    color: #00f7ff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+}
+
+/* AI CORE */
+
+.core {
+    width: 210px;
+    height: 210px;
+    margin: 55px auto 35px;
+    border-radius: 50%;
+    border: 2px solid #00eaff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow:
+    0 0 20px #00d9ff,
+    0 0 55px #7100ff,
+    inset 0 0 35px #7000ff;
+    animation: pulse 3s infinite;
+    position: relative;
+}
+
+.core::before {
+    content: "";
+    position: absolute;
+    width: 155px;
+    height: 155px;
+    border: 2px dashed #bd5aff;
+    border-radius: 50%;
+    animation: rotate 12s linear infinite;
+}
+
+.core::after {
+    content: "";
+    position: absolute;
+    width: 125px;
+    height: 125px;
+    border: 2px solid #00eaff;
+    border-radius: 50%;
+    animation: rotate 7s linear infinite reverse;
+}
+
+.core span {
+    font-size: 55px;
+    color: #b8faff;
+    text-shadow: 0 0 25px #00eaff;
+    z-index: 2;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.06);
+        box-shadow:
+        0 0 35px #00d9ff,
+        0 0 85px #8500ff,
+        inset 0 0 45px #7000ff;
+    }
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* CONTROLS */
+
+.controls {
+    text-align: center;
+    margin-top: 25px;
+}
+
+button {
+    padding: 15px 24px;
+    margin: 8px;
+    border-radius: 30px;
+    border: 1px solid #00eaff;
+    background: #130c2b;
+    color: #00eaff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px #5600a8;
+    cursor: pointer;
+}
+
+button:active {
+    background: #6d00bd;
+    color: white;
+}
+
+/* INPUT */
+
+.input-area {
+    text-align: center;
+    margin: 35px 15px;
+}
+
+input {
+    width: 85%;
+    max-width: 450px;
+    padding: 16px;
+    border-radius: 30px;
+    border: 1px solid #a000ff;
+    background: #100923;
+    color: white;
+    outline: none;
+    box-shadow: 0 0 15px #5200a8;
+    font-size: 15px;
+}
+
+/* RESPONSE */
+
+.response {
+    width: 90%;
+    max-width: 500px;
+    min-height: 100px;
+    margin: 25px auto;
+    padding: 22px;
+    border: 1px solid #5b29a6;
+    border-radius: 18px;
+    background: #100923bb;
+    box-shadow: 0 0 20px #390078;
+    color: #d8eaff;
+    line-height: 1.7;
+}
+
+.response h3 {
+    color: #00eaff;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #826ba9;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>J.A.R.V.I.S.</h1>
+    <p>JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+</header>
+
+<div class="status" id="status">
+    ● SYSTEM ONLINE
+</div>
+
+<div class="core">
+    <span>✦</span>
+</div>
+
+<div class="controls">
+
+    <button onclick="startListening()">
+        🎙 ACTIVATE VOICE
+    </button>
+
+    <button onclick="stopSpeaking()">
+        ■ STOP
+    </button>
+
+</div>
+
+<div class="input-area">
+
+    <input
+        id="question"
+        type="text"
+        placeholder="Talk to JARVIS..."
+    >
+
+    <br><br>
+
+    <button onclick="speakText()">
+        SEND COMMAND →
+    </button>
+
+</div>
+
+<div class="response">
+
+    <h3>JARVIS RESPONSE</h3>
+
+    <div id="answer">
+        Good day! JARVIS systems are initialized.
+        Awaiting your command.
+    </div>
+
+</div>
+
+<footer>
+    NEON NEBULA TECHNOLOGY
+    <br><br>
+    JARVIS AI SYSTEMS © 2026
+</footer>
+
+<script>
+
+function speak(text) {
+
+    window.speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(text);
+
+    speech.lang = "en-US";
+    speech.rate = 0.95;
+    speech.pitch = 0.85;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function startListening() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!SpeechRecognition) {
+        alert("Please use Google Chrome.");
+        return;
+    }
+
+    let recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+
+    recognition.onstart = function() {
+        document.getElementById("status").innerText =
+        "● LISTENING...";
+    };
+
+    recognition.onresult = function(event) {
+
+        let command =
+        event.results[0][0].transcript;
+
+        document.getElementById("question").value =
+        command;
+
+        document.getElementById("status").innerText =
+        "● COMMAND RECEIVED";
+
+        speakText();
+    };
+
+    recognition.onerror = function() {
+        document.getElementById("status").innerText =
+        "● VOICE ERROR";
+    };
+
+    recognition.onend = function() {
+        if (!window.speechSynthesis.speaking) {
+            document.getElementById("status").innerText =
+            "● SYSTEM ONLINE";
+        }
+    };
+
+    recognition.start();
+}
+
+function speakText() {
+
+    let question =
+    document.getElementById("question").value.trim();
+
+    if (!question) return;
+
+    document.getElementById("answer").innerText =
+    "Command received: " + question;
+
+    speak("I heard you say " + question);
+}
+
+function stopSpeaking() {
+
+    window.speechSynthesis.cancel();
+
+    document.getElementById("status").innerText =
+    "● SYSTEM ONLINE";
+}
+
+</script>
+
+</body>
+</html>
