@@ -275,16 +275,31 @@ footer {
 
 <script>
 
-function speak(text) {
 
+
+let selectedVoice = "apollo";
+
+function speak(text) {
     window.speechSynthesis.cancel();
 
+    let voices = window.speechSynthesis.getVoices();
     let speech = new SpeechSynthesisUtterance(text);
 
-    speech.lang = "en-US";
-    speech.rate = 0.95;
-    speech.pitch = 0.85;
+    let englishVoices = voices.filter(v =>
+        v.lang.startsWith("en")
+    );
 
+    if (selectedVoice === "apollo") {
+        speech.voice = englishVoices[0] || null;
+        speech.rate = 0.88;
+        speech.pitch = 0.75;
+    } else if (selectedVoice === "helen") {
+        speech.voice = englishVoices[1] || englishVoices[0] || null;
+        speech.rate = 0.95;
+        speech.pitch = 1.15;
+    }
+
+    speech.lang = "en-US";
     window.speechSynthesis.speak(speech);
 }
 
