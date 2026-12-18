@@ -211,6 +211,186 @@ footer {
 }
 
 </style>
+
+/* JARVIS FUTURISTIC HOLOGRAM */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #020713;
+    color: #00d9ff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.jarvis-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at center, #071d50 0%, #020713 65%, #000 100%);
+}
+
+.jarvis-title {
+    position: absolute;
+    top: 35px;
+    letter-spacing: 9px;
+    font-size: 22px;
+    color: #65eaff;
+    text-shadow: 0 0 15px #00bfff;
+}
+
+.jarvis-subtitle {
+    position: absolute;
+    top: 75px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #318ebd;
+}
+
+.hologram {
+    width: 270px;
+    height: 270px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 800px;
+}
+
+.core {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%,
+        #8bf5ff, #087bff 35%, #0610a8 70%, #030528);
+    border: 3px solid #80f5ff;
+    box-shadow:
+        0 0 15px #00cfff,
+        0 0 40px #006eff,
+        0 0 85px #004cff,
+        inset 0 0 30px #00aaff;
+    animation: corePulse 3s infinite ease-in-out;
+    z-index: 3;
+}
+
+.orbit {
+    position: absolute;
+    width: 225px;
+    height: 225px;
+    border: 2px solid rgba(0, 200, 255, .65);
+    border-radius: 50%;
+    box-shadow: 0 0 15px #008cff;
+}
+
+.orbit-one {
+    transform: rotateX(70deg);
+    animation: orbitSpin 7s linear infinite;
+}
+
+.orbit-two {
+    transform: rotateY(70deg);
+    animation: orbitReverse 9s linear infinite;
+}
+
+.orbit-three {
+    width: 185px;
+    height: 185px;
+    border-color: rgba(0, 100, 255, .7);
+    animation: orbitSpin 5s linear infinite;
+}
+
+.cuboid {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: #51eaff;
+    box-shadow: 0 0 12px #00cfff, 0 0 25px #008cff;
+    border: 1px solid #b5faff;
+    transform-style: preserve-3d;
+    animation: cubeGlow 1.5s infinite alternate;
+}
+
+.jarvis-status {
+    margin-top: 25px;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: #8cefff;
+    text-shadow: 0 0 12px #00cfff;
+}
+
+.jarvis-mic {
+    margin-top: 35px;
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    border: 2px solid #00d9ff;
+    background: rgba(0, 100, 255, .12);
+    color: #8af5ff;
+    font-size: 28px;
+    box-shadow: 0 0 20px #008cff, inset 0 0 15px #006eff;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.jarvis-mic:active {
+    transform: scale(.9);
+    box-shadow: 0 0 45px #00dfff;
+}
+
+.jarvis-screen.listening .core {
+    animation: listeningPulse .8s infinite alternate;
+}
+
+.jarvis-screen.listening .orbit {
+    animation-duration: 2s;
+    border-color: #00f0ff;
+}
+
+.jarvis-screen.thinking .core {
+    animation: thinkingPulse .5s infinite alternate;
+}
+
+.jarvis-screen.speaking .core {
+    animation: speakingPulse .35s infinite alternate;
+}
+
+@keyframes corePulse {
+    50% { transform: scale(1.08); }
+}
+
+@keyframes listeningPulse {
+    to { transform: scale(1.18); box-shadow: 0 0 65px #00eaff; }
+}
+
+@keyframes thinkingPulse {
+    to { transform: scale(1.12) rotate(10deg); }
+}
+
+@keyframes speakingPulse {
+    to { transform: scale(1.2); box-shadow: 0 0 90px #00dfff; }
+}
+
+@keyframes orbitSpin {
+    to { transform: rotateX(70deg) rotateZ(360deg); }
+}
+
+@keyframes orbitReverse {
+    to { transform: rotateY(70deg) rotateZ(-360deg); }
+}
+
+@keyframes cubeGlow {
+    to { opacity: .35; }
+}
+
 </head>
 
 <body>
@@ -379,5 +559,87 @@ function stopSpeaking() {
     <button onclick="selectedVoice='apollo'">APOLLO</button>
     <button onclick="selectedVoice='helen'">HELEN</button>
 </div>
+
+<div class="jarvis-screen" id="jarvisScreen">
+
+    <div class="jarvis-title">J.A.R.V.I.S</div>
+    <div class="jarvis-subtitle">ARTIFICIAL INTELLIGENCE SYSTEM</div>
+
+    <div class="hologram" id="hologram">
+
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
+
+        <div class="core"></div>
+
+        <div id="cuboids"></div>
+
+    </div>
+
+    <div class="jarvis-status" id="jarvisStatus">
+        SYSTEM ONLINE
+    </div>
+
+    <button class="jarvis-mic" id="jarvisMic"
+        onclick="activateJarvis()">
+        🎙
+    </button>
+
+    <div style="margin-top:15px;font-size:10px;
+    letter-spacing:3px;color:#3285ae;">
+        TAP TO COMMUNICATE
+    </div>
+
+</div>
+
+const cubeContainer = document.getElementById("cuboids");
+
+// Create 36 floating holographic cuboids
+for (let i = 0; i < 36; i++) {
+    const cube = document.createElement("div");
+    cube.className = "cuboid";
+
+    const angle = (i / 36) * Math.PI * 2;
+    const radius = 85 + (i % 3) * 30;
+
+    cube.style.left =
+        (135 + Math.cos(angle) * radius) + "px";
+
+    cube.style.top =
+        (135 + Math.sin(angle) * radius * 0.65) + "px";
+
+    cube.style.animationDelay = (i * 0.08) + "s";
+
+    cubeContainer.appendChild(cube);
+}
+
+// JARVIS visual states
+function setJarvisState(state) {
+    const screen = document.getElementById("jarvisScreen");
+    const status = document.getElementById("jarvisStatus");
+
+    screen.className = "jarvis-screen " + state;
+
+    const messages = {
+        idle: "SYSTEM ONLINE",
+        listening: "LISTENING...",
+        thinking: "ANALYSING...",
+        speaking: "JARVIS SPEAKING"
+    };
+
+    status.textContent = messages[state] || "SYSTEM ONLINE";
+}
+
+// Microphone visual activation
+function activateJarvis() {
+    setJarvisState("listening");
+
+    // Signal for connecting your existing voice engine
+    window.dispatchEvent(
+        new Event("jarvis-mic-tap")
+    );
+}
+
 </body>
 </html>
