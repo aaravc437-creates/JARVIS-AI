@@ -1,12 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>J.A.R.V.I.S AI</title>
+<title>BEEYONEK</title>
 
 <style>
+:root {
+    --cyan: #00efff;
+    --purple: #a020f0;
+    --pink: #ff00dc;
+    --bg: #03050b;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -14,445 +20,598 @@
 }
 
 body {
-    background: #000;
-    color: #00dfff;
+    background: var(--bg);
+    color: white;
     font-family: Arial, sans-serif;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
 }
 
-.app {
-    height: 100vh;
-    min-height: 550px;
-    width: 100%;
-    background:
-      radial-gradient(ellipse at center, #031326 0%, #000 68%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-}
-
-/* BACKGROUND GRID */
-
-.grid {
-    position: absolute;
+#coreCanvas {
+    position: fixed;
     inset: 0;
-    opacity: .13;
-    background-image:
-      linear-gradient(#0879a0 1px, transparent 1px),
-      linear-gradient(90deg, #0879a0 1px, transparent 1px);
-    background-size: 45px 45px;
-    mask-image: radial-gradient(ellipse, black, transparent 75%);
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
 }
 
 /* HEADER */
 
-.header {
-    position: absolute;
-    top: 35px;
-    text-align: center;
-    z-index: 5;
-}
-
-.header h1 {
-    font-size: 25px;
-    letter-spacing: 9px;
-    color: #8af5ff;
-    text-shadow: 0 0 15px #00bfff;
-}
-
-.header p {
-    font-size: 9px;
-    letter-spacing: 5px;
-    margin-top: 10px;
-    color: #168cb7;
-}
-
-/* MAIN HOLOGRAM */
-
-.hologram {
-    width: 310px;
-    height: 310px;
+.hud-top {
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    perspective: 900px;
+    z-index: 5;
+    padding: 20px;
 }
 
-/* ORBITAL RINGS */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border: 1px solid #26303c;
+    background: rgba(10,15,25,.8);
+    border-radius: 40px;
+    box-shadow: 0 0 20px #00eaff12;
+}
 
-.ring {
-    position: absolute;
+.brand-dot {
+    height: 13px;
+    width: 13px;
+    background: var(--cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--cyan);
+}
+
+.brand-name {
+    font-size: 17px;
+    letter-spacing: 5px;
+    font-weight: bold;
+    color: #b9fbff;
+}
+
+.brand-sub {
+    color: #8995a8;
+    border-left: 1px solid #333;
+    padding-left: 12px;
+    font-size: 12px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.pill, .btn-hud, .select-hud {
+    background: rgba(12,18,30,.85);
+    border: 1px solid #174c5b;
+    border-radius: 30px;
+    color: #d9faff;
+    padding: 12px 16px;
+    font-size: 13px;
+}
+
+.btn-hud, .select-hud {
+    background: rgba(0,220,240,.10);
+    border: 1px solid #008d9d;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-hud:active {
+    background: #087b8c;
+}
+
+select option {
+    background: #080d18;
+}
+
+/* HOLOGRAM */
+
+.hologram-area {
+    height: 48vh;
+    min-height: 290px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.core-glow {
     width: 280px;
     height: 280px;
-    border: 1px solid rgba(0, 180, 255, .65);
     border-radius: 50%;
-    box-shadow: 0 0 12px rgba(0, 140, 255, .5);
+    position: absolute;
+    background: radial-gradient(
+        circle,
+        rgba(0,220,255,.10),
+        rgba(100,0,200,.08),
+        transparent 70%
+    );
+    filter: blur(15px);
 }
-
-.ring1 {
-    transform: rotateX(68deg);
-    animation: spin1 8s linear infinite;
-}
-
-.ring2 {
-    transform: rotateY(68deg);
-    animation: spin2 11s linear infinite;
-}
-
-.ring3 {
-    width: 235px;
-    height: 235px;
-    border-color: rgba(0, 220, 255, .5);
-    animation: spin3 7s linear infinite;
-}
-
-.ring4 {
-    width: 185px;
-    height: 185px;
-    border-style: dashed;
-    animation: spin1 15s linear infinite;
-}
-
-/* CENTRAL AI CORE */
 
 .core {
-    width: 145px;
-    height: 145px;
-    border-radius: 50%;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    background:
-      radial-gradient(circle at 35% 30%,
-      #50eaff, #0877cc 28%, #031b52 65%, #000a1b);
-
-    border: 2px solid #56eaff;
-
-    box-shadow:
-      0 0 12px #00cfff,
-      0 0 35px #008cff,
-      0 0 75px #0055ff,
-      inset 0 0 25px #00aaff;
-
-    animation: coreIdle 3s infinite ease-in-out;
-    transition: .3s;
+    width: 210px;
+    height: 210px;
+    position: relative;
+    filter: drop-shadow(0 0 15px #00eaff);
 }
 
-.core h2 {
-    font-size: 12px;
-    letter-spacing: 3px;
-    color: white;
-    text-shadow: 0 0 10px #00eaff;
+.core svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 
-.core span {
-    font-size: 9px;
-    margin-top: 9px;
-    letter-spacing: 2px;
-    color: #a8faff;
+.core-path {
+    fill: rgba(0,230,255,.05);
+    stroke: var(--cyan);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    transform-origin: center;
+    animation: organic 5s ease-in-out infinite alternate;
 }
 
-/* FLOATING CUBOIDS */
+.core-path:nth-child(2) {
+    stroke: var(--purple);
+    opacity: .8;
+    animation-duration: 7s;
+}
 
-.cube-orbit {
+.core-path:nth-child(3) {
+    stroke: #ffffff;
+    opacity: .35;
+    animation-duration: 9s;
+}
+
+@keyframes organic {
+    0% { transform: rotate(0deg) scale(.9); }
+    50% { transform: rotate(12deg) scale(1.08); }
+    100% { transform: rotate(-12deg) scale(.96); }
+}
+
+/* PARTICLES */
+
+.particle {
     position: absolute;
-    inset: 0;
+    width: 5px;
+    height: 5px;
     border-radius: 50%;
-    transform-style: preserve-3d;
-    animation: cubeOrbit 12s linear infinite;
-    z-index: 4;
-    pointer-events: none;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    animation: float 4s ease-in-out infinite alternate;
 }
 
-.cuboid {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    background: #00cfff;
-    border: 1px solid #a5faff;
-    box-shadow:
-      0 0 8px #00dfff,
-      0 0 20px #007fff;
-    transform: translate(-50%, -50%) rotate(45deg);
-    animation: cubePulse 1.8s infinite alternate;
+@keyframes float {
+    from { transform: translateY(-15px); opacity: .3; }
+    to { transform: translateY(20px); opacity: 1; }
 }
 
-.cuboid:nth-child(2n) {
-    width: 6px;
-    height: 13px;
+/* LISTENING WAVE */
+
+.listening .core-path {
+    animation: wave 1s ease-in-out infinite alternate;
 }
 
-.cuboid:nth-child(3n) {
-    width: 12px;
-    height: 6px;
+.listening .core-path:nth-child(2) {
+    animation-delay: .2s;
 }
 
-.cuboid:nth-child(4n) {
-    background: #007aff;
+.listening .core-path:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes wave {
+    0% { transform: scale(.75) rotate(-15deg); }
+    50% { transform: scale(1.2) rotate(15deg); }
+    100% { transform: scale(.9) rotate(-10deg); }
+}
+
+.speaking .core-path {
+    animation-duration: .7s;
+    stroke: var(--pink);
 }
 
 /* STATUS */
 
-.status {
-    margin-top: 35px;
-    font-size: 12px;
-    letter-spacing: 5px;
-    color: #8af5ff;
-    text-shadow: 0 0 12px #00bfff;
-    z-index: 5;
-}
-
-.response {
-    margin-top: 13px;
-    color: #398db5;
-    font-size: 11px;
+.status-caption {
+    position: relative;
+    z-index: 3;
     text-align: center;
-    max-width: 85%;
-    min-height: 25px;
-    z-index: 5;
+    padding: 0 22px;
+    margin-top: 5px;
+    margin-bottom: 15px;
 }
 
-/* MICROPHONE */
+.status-state {
+    color: var(--cyan);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
 
-.mic {
-    margin-top: 25px;
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background: #020d1b;
-    border: 2px solid #00cfff;
-    color: #75efff;
-    font-size: 27px;
+.status-text {
+    color: #d5d8e1;
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 45px;
+}
+
+/* CHAT DOCK */
+
+.dock {
+    position: relative;
+    z-index: 5;
+    margin: 12px auto 25px;
+    width: calc(100% - 30px);
+    max-width: 700px;
+    background: rgba(10,14,25,.92);
+    border: 1px solid #28303c;
+    border-radius: 30px;
+    padding: 18px;
+    box-shadow: 0 0 35px #000;
+}
+
+.quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 16px;
+}
+
+.chip {
+    background: #111722;
+    border: 1px solid #303744;
+    color: #aeb8c8;
+    border-radius: 30px;
+    padding: 10px 14px;
     cursor: pointer;
-    box-shadow:
-      0 0 15px #008cff,
-      inset 0 0 15px #0055aa;
-    transition: .3s;
-    z-index: 5;
+    font-size: 12px;
 }
 
-.mic:active {
-    transform: scale(.9);
+.chip:hover {
+    border-color: var(--cyan);
+    color: white;
 }
 
-/* NEON LISTENING MODE */
-
-.listening .core {
-    animation: listenPulse .7s infinite alternate;
-    box-shadow:
-      0 0 25px #00faff,
-      0 0 65px #00cfff,
-      0 0 110px #006eff,
-      inset 0 0 35px #00faff;
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.listening .cuboid {
-    box-shadow:
-      0 0 15px #00ffff,
-      0 0 35px #00bfff;
+.cmd-input {
+    min-width: 0;
+    flex: 1;
+    padding: 17px;
+    border-radius: 35px;
+    border: 1px solid #343a49;
+    background: #10151f;
+    color: white;
+    font-size: 14px;
+    outline: none;
 }
 
-.listening .ring {
-    border-color: #00eeff;
-    box-shadow: 0 0 22px #00cfff;
+.cmd-input:focus {
+    border-color: var(--cyan);
 }
 
-.listening .cube-orbit {
-    animation-duration: 4s;
+.speak-btn {
+    padding: 17px 22px;
+    border-radius: 35px;
+    background: linear-gradient(120deg,#063b48,#27103f);
+    color: white;
+    border: 1px solid var(--cyan);
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
 }
 
-/* THINKING MODE */
-
-.thinking .core {
-    animation: thinkPulse .5s infinite alternate;
-    filter: hue-rotate(30deg);
+.speak-btn.active {
+    border-color: var(--pink);
+    box-shadow: 0 0 25px var(--pink);
+    animation: neon 1s infinite alternate;
 }
 
-/* SPEAKING MODE */
-
-.speaking .core {
-    animation: speakPulse .3s infinite alternate;
-    box-shadow: 0 0 90px #00eaff;
+@keyframes neon {
+    to { box-shadow: 0 0 35px var(--pink); }
 }
 
-.speaking .cuboid {
-    animation-duration: .4s;
+/* PANELS */
+
+.panel {
+    display: none;
+    position: fixed;
+    z-index: 20;
+    top: 15%;
+    left: 5%;
+    width: 90%;
+    max-width: 500px;
+    max-height: 65vh;
+    overflow: auto;
+    padding: 20px;
+    background: #080e1a;
+    border: 1px solid var(--cyan);
+    border-radius: 20px;
+    box-shadow: 0 0 30px #00eaff33;
 }
 
-/* KEYFRAMES */
-
-@keyframes spin1 {
-    to { transform: rotateX(68deg) rotateZ(360deg); }
+.panel.open {
+    display: block;
 }
 
-@keyframes spin2 {
-    to { transform: rotateY(68deg) rotateZ(-360deg); }
+.panel h3 {
+    color: var(--cyan);
+    margin-bottom: 15px;
 }
 
-@keyframes spin3 {
-    to { transform: rotate(360deg); }
+.panel button {
+    background: #101b2b;
+    border: 1px solid #24566a;
+    color: white;
+    border-radius: 20px;
+    padding: 10px 15px;
+    margin: 5px;
 }
 
-@keyframes cubeOrbit {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+#transcript {
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: #dceaff;
+    font-size: 13px;
 }
 
-@keyframes cubePulse {
-    from { opacity: .4; }
-    to { opacity: 1; }
+#dashboardCanvas {
+    width: 100%;
+    height: 280px;
 }
-
-@keyframes coreIdle {
-    50% { transform: scale(1.04); }
-}
-
-@keyframes listenPulse {
-    to { transform: scale(1.15); }
-}
-
-@keyframes thinkPulse {
-    to { transform: scale(1.1) rotate(8deg); }
-}
-
-@keyframes speakPulse {
-    to { transform: scale(1.12); }
-}
-
-/* FOOTER */
 
 .footer {
-    position: absolute;
-    bottom: 22px;
-    color: #175c7c;
-    font-size: 9px;
-    letter-spacing: 3px;
-    z-index: 5;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #24536b;
+    font-size: 10px;
+    letter-spacing: 4px;
+    padding: 12px;
 }
 
-/* MOBILE */
-
-@media(max-width: 400px) {
-    .hologram {
-        transform: scale(.88);
-    }
+@media(max-width: 450px) {
+    .brand-name { font-size: 14px; letter-spacing: 4px; }
+    .brand-sub { font-size: 10px; }
+    .hologram-area { height: 43vh; }
+    .core { width: 190px; height: 190px; }
+    .input-row { gap: 7px; }
+    .cmd-input { padding: 14px; font-size: 12px; }
+    .speak-btn { padding: 14px 16px; font-size: 11px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="app" id="app">
+<canvas id="coreCanvas"></canvas>
 
-    <div class="grid"></div>
+<header class="hud-top">
 
-    <div class="header">
-        <h1>J.A.R.V.I.S</h1>
-        <p>ADVANCED INTELLIGENCE SYSTEM</p>
+    <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">BEEYONEK</span>
+        <span class="brand-sub">Co-pilot: Gemini</span>
     </div>
 
-    <div class="hologram">
+    <div class="controls">
+        <div class="pill">LOCAL <strong id="clock">--:--:--</strong></div>
+        <div class="pill">MODE <strong id="modeBadge">IDLE</strong></div>
 
-        <div class="ring ring1"></div>
-        <div class="ring ring2"></div>
-        <div class="ring ring3"></div>
-        <div class="ring ring4"></div>
+        <select class="select-hud" id="voiceSelect">
+            <option value="apollo">Voice: Apollo (Dominant Bass)</option>
+            <option value="helen">Voice: Helen (Female)</option>
+        </select>
 
-        <div class="cube-orbit" id="cubeOrbit"></div>
-
-        <div class="core">
-            <h2 id="coreText">JARVIS</h2>
-            <span id="coreSub">ONLINE</span>
-        </div>
-
+        <button class="btn-hud" id="langToggle">LANG: EN-IN</button>
+        <button class="btn-hud" id="keyBtn">Key</button>
+        <button class="btn-hud" id="transcriptBtn">Transcript</button>
+        <button class="btn-hud" id="dashboardBtn">3D Dashboard</button>
     </div>
 
-    <div class="status" id="status">
-        SYSTEM ONLINE
-    </div>
+</header>
 
-    <div class="response" id="response">
-        Awaiting your command...
-    </div>
+<!-- HOLOGRAM -->
 
-    <button class="mic" id="mic" onclick="toggleMic()">
-        🎙
-    </button>
+<div class="hologram-area" id="hologram">
 
-    <div class="footer">
-        STARK INDUSTRIES • AI INTERFACE
+    <div class="core-glow"></div>
+
+    <div class="core">
+        <svg viewBox="0 0 200 200">
+            <path class="core-path"
+            d="M100 15 C150 15 185 55 175 105 C170 155 140 185 95 180 C45 175 15 140 20 90 C25 45 55 15 100 15Z"/>
+
+            <path class="core-path"
+            d="M100 25 C150 25 180 65 170 110 C160 165 120 180 80 170 C35 160 20 125 30 85 C40 45 65 25 100 25Z"/>
+
+            <path class="core-path"
+            d="M100 10 C140 20 180 45 180 100 C180 155 145 190 100 185 C50 180 15 145 15 100 C15 55 55 10 100 10Z"/>
+        </svg>
     </div>
 
 </div>
 
+<div class="status-caption">
+    <div class="status-state" id="statusState">
+        BEEYONEK × GEMINI ONLINE
+    </div>
+
+    <div class="status-text" id="statusText">
+        Chat directly, say "Hello how are you", open apps or ask me anything.
+    </div>
+</div>
+
+<!-- CHAT -->
+
+<div class="dock">
+
+    <div class="quick-row">
+        <button class="chip" data-prompt="Hello, how are you?">Hello, how are you?</button>
+        <button class="chip" data-prompt="Explain caching">Chat: Explain Caching</button>
+        <button class="chip" data-prompt="Show me a 3D map of India">India 3D Map</button>
+        <button class="chip" data-prompt="Open YouTube">Open YouTube</button>
+        <button class="chip" data-prompt="Switch to Hindi">हिंदी में बोलो</button>
+    </div>
+
+    <div class="input-row">
+        <input
+            id="cmdInput"
+            class="cmd-input"
+            placeholder="Chat with Beeyonek..."
+        >
+
+        <button class="speak-btn" id="speakBtn">
+            SPEAK
+        </button>
+    </div>
+
+</div>
+
+<!-- TRANSCRIPT -->
+
+<div class="panel" id="transcriptPanel">
+    <h3>BEEYONEK TRANSCRIPT</h3>
+    <div id="transcript">Conversation will appear here.</div>
+    <button onclick="clearTranscript()">Clear</button>
+    <button onclick="closePanels()">Close</button>
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="panel" id="dashboardPanel">
+    <h3>3D HOLOGRAPHIC DASHBOARD</h3>
+    <button onclick="showModel('India')">India</button>
+    <button onclick="showModel('Earth')">Earth</button>
+    <button onclick="showModel('DNA')">DNA</button>
+    <button onclick="showModel('Solar System')">Solar</button>
+    <button onclick="showModel('Neural Network')">Neural</button>
+    <p id="modelName">India</p>
+    <canvas id="dashboardCanvas"></canvas>
+    <button onclick="closePanels()">Close</button>
+</div>
+
+<div class="footer">
+    BEEYONEK • ADVANCED INTELLIGENCE SYSTEM
+</div>
+
 <script>
 
-/* CREATE FLOATING CUBOIDS */
+/* CLOCK */
 
-const orbit = document.getElementById("cubeOrbit");
-
-for(let i = 0; i < 36; i++) {
-
-    const cube = document.createElement("div");
-    cube.className = "cuboid";
-
-    const angle = (i / 36) * Math.PI * 2;
-    const radius = 135 + (i % 3) * 8;
-
-    const x = 155 + Math.cos(angle) * radius;
-    const y = 155 + Math.sin(angle) * radius * .75;
-
-    cube.style.left = x + "px";
-    cube.style.top = y + "px";
-    cube.style.animationDelay = (i * .08) + "s";
-
-    orbit.appendChild(cube);
+function updateClock() {
+    document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString();
 }
 
-/* SYSTEM STATES */
+setInterval(updateClock, 1000);
+updateClock();
 
-const app = document.getElementById("app");
-const statusText = document.getElementById("status");
-const coreText = document.getElementById("coreText");
-const coreSub = document.getElementById("coreSub");
-const response = document.getElementById("response");
 
-function setState(state) {
+/* FLOATING PARTICLES */
 
-    app.className = "app " + state;
+const hologram = document.getElementById("hologram");
 
-    if(state === "idle") {
-        statusText.textContent = "SYSTEM ONLINE";
-        coreText.textContent = "JARVIS";
-        coreSub.textContent = "ONLINE";
-    }
+for(let i = 0; i < 65; i++) {
+    const p = document.createElement("div");
+    p.className = "particle";
 
-    if(state === "listening") {
-        statusText.textContent = "LISTENING...";
-        coreText.textContent = "LISTENING";
-        coreSub.textContent = "SPEAK NOW";
-    }
+    p.style.left = Math.random() * 95 + "%";
+    p.style.top = Math.random() * 90 + "%";
+    p.style.animationDelay = Math.random() * 4 + "s";
 
-    if(state === "thinking") {
-        statusText.textContent = "ANALYSING...";
-        coreText.textContent = "THINKING";
-        coreSub.textContent = "PROCESSING";
-    }
-
-    if(state === "speaking") {
-        statusText.textContent = "JARVIS SPEAKING";
-        coreText.textContent = "SPEAKING";
-        coreSub.textContent = "RESPONDING";
-    }
+    hologram.appendChild(p);
 }
+
+
+/* AI STATE */
+
+let mode = "IDLE";
+
+function setMode(newMode, message) {
+    mode = newMode;
+
+    document.getElementById("modeBadge").textContent = newMode;
+    document.getElementById("statusText").textContent = message;
+
+    hologram.className = "hologram-area";
+
+    if(newMode === "LISTENING") {
+        hologram.classList.add("listening");
+    }
+
+    if(newMode === "SPEAKING") {
+        hologram.classList.add("speaking");
+    }
+
+    document.getElementById("statusState").textContent =
+        "BEEYONEK × GEMINI " + newMode;
+}
+
+
+/* LANGUAGE */
+
+let currentLang = "en-IN";
+
+document.getElementById("langToggle").onclick = function() {
+
+    currentLang = currentLang === "en-IN" ? "hi-IN" : "en-IN";
+
+    this.textContent = "LANG: " + currentLang.toUpperCase();
+
+    if(recognition) {
+        recognition.lang = currentLang;
+    }
+
+    document.getElementById("cmdInput").placeholder =
+        currentLang === "hi-IN"
+        ? "बीयोनिक से बात करें..."
+        : "Chat with Beeyonek...";
+};
+
+
+/* VOICE SYSTEM */
+
+const voiceSelect = document.getElementById("voiceSelect");
+
+function speak(text) {
+
+    if(!("speechSynthesis" in window)) return;
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = currentLang;
+
+    if(voiceSelect.value === "apollo") {
+        utterance.pitch = 0.65;
+        utterance.rate = 0.88;
+    } else {
+        utterance.pitch = 1.15;
+        utterance.rate = 1;
+    }
+
+    setMode("SPEAKING", text);
+
+    utterance.onend = () => {
+        setMode("IDLE", "BEEYONEK × GEMINI ONLINE");
+    };
+
+    speechSynthesis.speak(utterance);
+}
+
 
 /* VOICE RECOGNITION */
 
@@ -460,143 +619,336 @@ const SpeechRecognition =
     window.SpeechRecognition ||
     window.webkitSpeechRecognition;
 
-let recognition;
-let active = false;
+let recognition = null;
 
 if(SpeechRecognition) {
 
     recognition = new SpeechRecognition();
-    recognition.lang = "en-IN";
+
+    recognition.lang = currentLang;
     recognition.continuous = false;
     recognition.interimResults = false;
 
     recognition.onstart = () => {
-        active = true;
-        setState("listening");
+        setMode("LISTENING", "Listening... Speak now.");
+        document.getElementById("speakBtn").textContent = "LISTENING";
+        document.getElementById("speakBtn").classList.add("active");
     };
 
-    recognition.onresult = async (event) => {
+    recognition.onresult = (event) => {
+        const text = event.results[0][0].transcript;
 
-        const question =
-            event.results[0][0].transcript;
+        document.getElementById("cmdInput").value = text;
 
-        response.textContent = "You: " + question;
-
-        setState("thinking");
-
-        const answer = await getJarvisReply(question);
-
-        response.textContent = answer;
-
-        speak(answer);
+        handleCommand(text);
     };
 
-    recognition.onerror = () => {
-        active = false;
-        setState("idle");
-        response.textContent =
-            "Voice recognition unavailable. Try again.";
+    recognition.onerror = (event) => {
+        setMode("IDLE", "Microphone error: " + event.error);
     };
 
     recognition.onend = () => {
-        active = false;
-
-        if(!speechSynthesis.speaking) {
-            setState("idle");
-        }
+        document.getElementById("speakBtn").textContent = "SPEAK";
+        document.getElementById("speakBtn").classList.remove("active");
     };
-
-} else {
-    response.textContent =
-        "Voice recognition is not supported in this browser.";
 }
 
-/* MICROPHONE BUTTON */
 
-function toggleMic() {
+/* SPEAK BUTTON */
+
+document.getElementById("speakBtn").onclick = function() {
 
     if(!recognition) {
-        response.textContent =
-            "Please use a browser supporting voice recognition.";
+        setMode("IDLE", "Voice recognition is not supported in this browser.");
         return;
     }
 
-    if(active) {
+    if(mode === "LISTENING") {
         recognition.stop();
-        active = false;
-    } else {
-        try {
-            speechSynthesis.cancel();
-            recognition.start();
-        } catch(error) {
-            response.textContent = "Microphone could not start.";
-        }
+        return;
     }
-}
-
-/* BASIC LOCAL RESPONSE ENGINE
-   Replace this with your AI backend for intelligent answers. */
-
-async function getJarvisReply(question) {
-
-    const q = question.toLowerCase();
-
-    if(q.includes("hello") || q.includes("hi")) {
-        return "Hello. JARVIS systems are online. How may I assist you?";
-    }
-
-    if(q.includes("your name")) {
-        return "I am JARVIS, your personal artificial intelligence assistant.";
-    }
-
-    if(q.includes("how are you")) {
-        return "All systems are functioning normally. Thank you for asking.";
-    }
-
-    if(q.includes("time")) {
-        return "The current time is " +
-            new Date().toLocaleTimeString();
-    }
-
-    if(q.includes("date")) {
-        return "Today is " +
-            new Date().toLocaleDateString();
-    }
-
-    if(q.includes("thank")) {
-        return "You're welcome. Always ready to assist.";
-    }
-
-    return "I heard you say: " + question +
-        ". My intelligent response engine needs to be connected.";
-}
-
-/* TEXT TO SPEECH */
-
-function speak(text) {
 
     speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    recognition.lang = currentLang;
+    recognition.start();
+};
 
-    utterance.lang = "en-IN";
-    utterance.rate = 0.92;
-    utterance.pitch = 0.85;
 
-    utterance.onstart = () => {
-        setState("speaking");
-    };
+/* GEMINI API KEY */
 
-    utterance.onend = () => {
-        setState("idle");
-    };
+const KEY_NAME = "BEEYONEK_GEMINI_KEY";
 
-    speechSynthesis.speak(utterance);
+document.getElementById("keyBtn").onclick = function() {
+
+    const oldKey = localStorage.getItem(KEY_NAME) || "";
+
+    const key = prompt(
+        "Enter your Gemini API key:",
+        oldKey
+    );
+
+    if(key !== null) {
+        localStorage.setItem(KEY_NAME, key.trim());
+
+        setMode("IDLE", "Gemini API key saved in this browser.");
+    }
+};
+
+
+/* CHAT MEMORY */
+
+let conversation = [];
+
+
+/* TRANSCRIPT */
+
+let transcriptEntries = [];
+
+function addTranscript(role, text) {
+
+    transcriptEntries.push(role + ": " + text);
+
+    document.getElementById("transcript").textContent =
+        transcriptEntries.join("\n\n");
 }
 
-setState("idle");
+function clearTranscript() {
+    transcriptEntries = [];
+    conversation = [];
 
-</script>
+    document.getElementById("transcript").textContent =
+        "Conversation cleared.";
+}
 
-</body>
-</html>
+
+/* GEMINI INTELLIGENCE */
+
+async function askGemini(question) {
+
+    const apiKey = localStorage.getItem(KEY_NAME);
+
+    if(!apiKey) {
+        return "Please tap the Key button and enter your Gemini API key to activate my intelligence.";
+    }
+
+    conversation.push({
+        role: "user",
+        parts: [{text: question}]
+    });
+
+    if(conversation.length > 20) {
+        conversation = conversation.slice(-20);
+    }
+
+    const systemPrompt = currentLang === "hi-IN"
+        ? "तुम BEEYONEK हो, एक बुद्धिमान AI सहायक। हिंदी में स्पष्ट, उपयोगी और सही उत्तर दो। सवाल को ध्यान से समझो और जरूरत पड़ने पर चरणों में समझाओ।"
+        : "You are BEEYONEK, an intelligent personal AI assistant. Answer questions across subjects with clear reasoning, useful explanations and accurate information. Understand context and follow-up questions. For maths, show working steps. If unsure, say so rather than inventing facts.";
+
+    try {
+
+        const response = await fetch(
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+            encodeURIComponent(apiKey),
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    systemInstruction: {
+                        parts: [{text: systemPrompt}]
+                    },
+
+                    contents: conversation
+
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if(!response.ok) {
+            throw new Error(
+                data.error?.message || "Gemini request failed."
+            );
+        }
+
+        const answer =
+            data.candidates?.[0]?.content?.parts
+            ?.map(part => part.text || "")
+            .join("")
+            .trim();
+
+        if(!answer) {
+            throw new Error("No answer received.");
+        }
+
+        conversation.push({
+            role: "model",
+            parts: [{text: answer}]
+        });
+
+        return answer;
+
+    } catch(error) {
+
+        conversation.pop();
+
+        return "I encountered a connection problem: " + error.message;
+    }
+}
+
+
+/* APP OPENING COMMANDS */
+
+const apps = {
+    youtube: "https://www.youtube.com/",
+    whatsapp: "https://www.whatsapp.com/",
+    spotify: "https://open.spotify.com/",
+    gmail: "https://mail.google.com/",
+    maps: "https://maps.google.com/"
+};
+
+function openApp(name) {
+
+    window.open(apps[name], "_blank");
+
+    const message = "Opening " + name + ".";
+
+    addTranscript("BEEYONEK", message);
+    speak(message);
+}
+
+
+/* COMMAND PROCESSING */
+
+async function handleCommand(input) {
+
+    const question = input.trim();
+
+    if(!question) return;
+
+    addTranscript("YOU", question);
+
+    document.getElementById("cmdInput").value = "";
+
+    const lower = question.toLowerCase();
+
+    if(lower.includes("switch to hindi") ||
+       lower.includes("हिंदी")) {
+
+        currentLang = "hi-IN";
+
+        document.getElementById("langToggle").textContent =
+            "LANG: HI-IN";
+
+        speak("भाषा हिंदी में बदल दी गई है।");
+        return;
+    }
+
+    if(lower.includes("switch to english")) {
+
+        currentLang = "en-IN";
+
+        document.getElementById("langToggle").textContent =
+            "LANG: EN-IN";
+
+        speak("Language switched to English.");
+        return;
+    }
+
+    if(lower.includes("open youtube") ||
+       lower.includes("यूट्यूब खोलो")) {
+        openApp("youtube");
+        return;
+    }
+
+    if(lower.includes("open whatsapp") ||
+       lower.includes("व्हाट्सएप खोलो")) {
+        openApp("whatsapp");
+        return;
+    }
+
+    if(lower.includes("open spotify")) {
+        openApp("spotify");
+        return;
+    }
+
+    if(lower.includes("open gmail")) {
+        openApp("gmail");
+        return;
+    }
+
+    if(lower.includes("open maps")) {
+        openApp("maps");
+        return;
+    }
+
+    setMode("THINKING", "BEEYONEK IS THINKING...");
+
+    const answer = await askGemini(question);
+
+    addTranscript("BEEYONEK", answer);
+
+    speak(answer);
+}
+
+
+/* SEND MESSAGE */
+
+document.getElementById("cmdInput")
+.addEventListener("keydown", function(event) {
+
+    if(event.key === "Enter") {
+        handleCommand(this.value);
+    }
+
+});
+
+
+/* QUICK PROMPTS */
+
+document.querySelectorAll(".chip")
+.forEach(button => {
+
+    button.onclick = () => {
+        handleCommand(button.dataset.prompt);
+    };
+
+});
+
+
+/* PANELS */
+
+function closePanels() {
+
+    document.getElementById("transcriptPanel")
+        .classList.remove("open");
+
+    document.getElementById("dashboardPanel")
+        .classList.remove("open");
+}
+
+document.getElementById("transcriptBtn").onclick = () => {
+
+    document.getElementById("transcriptPanel")
+        .classList.toggle("open");
+
+};
+
+document.getElementById("dashboardBtn").onclick = () => {
+
+    document.getElementById("dashboardPanel")
+        .classList.toggle("open");
+
+};
+
+
+/* SIMPLE ANIMATED 3D DASHBOARD */
+
+const canvas = document.getElementById("dashboardCanvas");
+const ctx = canvas.getContext("
