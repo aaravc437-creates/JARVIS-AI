@@ -951,4 +951,74 @@ document.getElementById("dashboardBtn").onclick = () => {
 /* SIMPLE ANIMATED 3D DASHBOARD */
 
 const canvas = document.getElementById("dashboardCanvas");
-const ctx = canvas.getContext("
+const ctx = canvas.getContext("2d");
+
+let model = "India";
+let angle = 0;
+
+function showModel(name) {
+    model = name;
+    document.getElementById("modelName").textContent = name;
+}
+
+function drawDashboard() {
+
+    canvas.width = canvas.clientWidth * devicePixelRatio;
+    canvas.height = canvas.clientHeight * devicePixelRatio;
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const x = w / 2;
+    const y = h / 2;
+
+    angle += 0.015;
+
+    ctx.strokeStyle = "#00efff";
+    ctx.lineWidth = 2 * devicePixelRatio;
+
+    for (let i = 0; i < 4; i++) {
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            x,
+            y,
+            65 * devicePixelRatio,
+            100 * devicePixelRatio,
+            angle + i * 0.7,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.stroke();
+    }
+
+    ctx.fillStyle = "#00efff";
+    ctx.font = `${14 * devicePixelRatio}px Arial`;
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        model.toUpperCase(),
+        x,
+        y + 130 * devicePixelRatio
+    );
+
+    requestAnimationFrame(drawDashboard);
+}
+
+drawDashboard();
+
+/* INITIAL STATE */
+
+setMode(
+    "IDLE",
+    'Chat directly, say "Hello how are you", open apps or ask me anything.'
+);
+
+</script>
+
+</body>
+</html>
